@@ -3,7 +3,7 @@
     scrollbar-width: thin;
     scrollbar-color: #b6b634 #222;
 }
-
+ 
 html {
     width: 100%;
     max-width: 100%;
@@ -12,7 +12,7 @@ html {
     overflow-x: clip;
     scroll-behavior: smooth;
 }
-
+ 
 body {
     width: 100%;
     max-width: 100%;
@@ -24,45 +24,45 @@ body {
     color: black;
     overflow-x: clip;
 }
-
-
+ 
+ 
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
 }
-
+ 
 ::-webkit-scrollbar-track {
     background: #222;
 }
-
+ 
 ::-webkit-scrollbar-thumb {
     background: #b6b634;
     border-radius: 10px;
     border: 2px solid #222;
 }
-
+ 
 ::-webkit-scrollbar-thumb:hover {
     background: #d0d04a;
 }
-
-
+ 
+ 
 img {
     display: block;
     max-width: 100%;
     height: auto;
 }
-
+ 
 button,
 input {
     font: inherit;
     max-width: 100%;
 }
-
+ 
 button {
     touch-action: manipulation;
     cursor: pointer;
 }
-
+ 
 .all,
 .content,
 .menu-section {
@@ -72,8 +72,8 @@ button {
     margin-inline: auto;
     background: black;
 }
-
-
+ 
+ 
 header {
     position: relative;
     display: flex;
@@ -86,7 +86,7 @@ header {
     padding: clamp(15px, 3vw, 30px);
     margin-bottom: clamp(120px, 15vw, 165px);
     color: white;
-
+ 
     background-image:
         linear-gradient(
             to top,
@@ -94,12 +94,12 @@ header {
             rgba(0, 0, 0, 0.05)
         ),
         url("hero (5).png");
-
+ 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
-
+ 
 header h1 {
     max-width: 100%;
     margin: 0 0 10px;
@@ -107,7 +107,7 @@ header h1 {
     line-height: 1.15;
     overflow-wrap: anywhere;
 }
-
+ 
 header p {
     max-width: 100%;
     margin: 0 0 4px;
@@ -115,14 +115,14 @@ header p {
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
-
-
+ 
+ 
 .logo {
     position: absolute;
     left: 50%;
     bottom: 0;
     transform: translate(-50%, 50%);
-
+ 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -136,7 +136,7 @@ header p {
     background-repeat: no-repeat;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
-
+ 
 .logo img {
     width: 100%;
     height: 100%;
@@ -144,21 +144,21 @@ header p {
     max-height: 100%;
     object-fit: contain;
 }
-
+ 
 .logo1 {
     width: min(480px, 100%);
     height: auto;
     margin: 0 auto 10px;
     padding: 0;
 }
-
+ 
 .logo1 img {
     width: 100%;
     height: auto;
     object-fit: contain;
 }
-
-
+ 
+ 
 .List {
     width: 100%;
     max-width: 100%;
@@ -166,14 +166,14 @@ header p {
     margin: 0 0 15px;
     padding: 0 clamp(12px, 2.5vw, 25px);
 }
-
+ 
 .List h2 {
     margin: 0;
     font-size: clamp(21px, 2.2vw, 28px);
     line-height: 1.3;
     overflow-wrap: anywhere;
 }
-
+ 
 .category-title {
     max-width: 100%;
     margin: 25px 0 15px;
@@ -186,7 +186,7 @@ header p {
     text-underline-position: auto;
     overflow-wrap: anywhere;
 }
-
+ 
 .category-slider {
     display: flex;
     gap: 12px;
@@ -198,7 +198,7 @@ header p {
     background: #000;
     scrollbar-width: thin;
 }
-
+ 
 .category-slider button {
     flex: 0 0 auto;
     padding: 12px 22px;
@@ -209,20 +209,20 @@ header p {
     font-weight: bold;
     white-space: nowrap;
 }
-
+ 
 .category-slider button:hover,
 .category-slider button.active {
     background: #b6b634;
     color: #000;
 }
-
-
+ 
+ 
 .food-category {
     min-width: 0;
     margin-bottom: 35px;
     scroll-margin-top: 20px;
 }
-
+ 
 .category-banner {
     position: relative;
     width: 100%;
@@ -231,13 +231,13 @@ header p {
     overflow: hidden;
     border-radius: 14px;
 }
-
+ 
 .category-banner img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
+ 
 .category-banner h2 {
     position: absolute;
     bottom: 12px;
@@ -249,19 +249,19 @@ header p {
     color: white;
     font-size: clamp(20px, 3vw, 30px);
 }
-
+ 
 .category-dishes {
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
-
+ 
 .menu-section .List p {
     color: #ddd;
     line-height: 1.5;
 }
-
-
+ 
+ 
 .container {
     display: flex;
     align-items: flex-start;
@@ -272,15 +272,15 @@ header p {
     margin: 0 auto;
     padding: 0 24px;
 }
-
+ 
 .menu {
     flex: 1 1 0;
     width: 0;
     max-width: 100%;
     min-width: 0;
 }
-
-
+ 
+ 
 .menu-item {
     display: flex;
     justify-content: space-between;
@@ -296,7 +296,7 @@ header p {
     border-radius: 14px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
-
+ 
 .menu-info {
     flex: 1 1 0;
     width: 100%;
@@ -304,7 +304,7 @@ header p {
     min-width: 0;
     overflow-wrap: anywhere;
 }
-
+ 
 .menu-item h3 {
     color: white;
     max-width: 100%;
@@ -313,7 +313,7 @@ header p {
     line-height: 1.3;
     overflow-wrap: anywhere;
 }
-
+ 
 .menu-item p {
     max-width: 100%;
     margin: 0 0 7px;
@@ -322,14 +322,14 @@ header p {
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
-
+ 
 .menu-item .price {
     margin-top: 12px;
     color: white;
     font-size: clamp(15px, 1.4vw, 17px);
     font-weight: bold;
 }
-
+ 
 .menu-item img {
     flex: 0 1 clamp(100px, 18vw, 220px);
     width: clamp(100px, 18vw, 220px);
@@ -339,8 +339,8 @@ header p {
     object-fit: cover;
     border-radius: 10px;
 }
-
-
+ 
+ 
 .quantity-buttons {
     display: flex;
     align-items: center;
@@ -349,7 +349,7 @@ header p {
     max-width: 100%;
     margin-top: 12px;
 }
-
+ 
 .quantity-buttons button {
     flex: 0 0 40px;
     width: 40px;
@@ -361,741 +361,954 @@ header p {
     color: white;
     font-size: 20px;
 }
-
+ 
 .quantity-buttons button:hover {
     background: #333;
 }
-
-
+ 
+ 
+/* =========================================================
+   WARENKORB (alles an einer Stelle, Farben unverändert)
+   ========================================================= */
+ 
 .basket {
     position: sticky;
     top: 20px;
-    flex: 0 0 320px;
-    width: 320px;
+    flex: 0 0 300px;
+    width: 300px;
     max-width: 100%;
     min-width: 0;
     margin: 0;
-    padding: 20px;
-    background: rgb(182, 182, 52);
-    border: 1px solid #e5e5e5;
-    border-radius: 14px;
-    overflow-wrap: anywhere;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+    padding: clamp(18px, 2vw, 22px);
+ 
     display: flex;
     flex-direction: column;
-    height: min(520px, calc(100vh - 40px));
+    height: auto;
     max-height: calc(100vh - 40px);
     overflow: hidden;
-}
-
-.basket h2 {
-    margin: 0 0 20px;
-    padding: 0;
-    background: none;
-    font-size: clamp(19px, 1.8vw, 22px);
     overflow-wrap: anywhere;
-    color: white;
-    flex: 0 0 auto;
+ 
+    background: rgb(182, 182, 52);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 22px;
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
-
+ 
+/* ----- Titel ----- */
+.basket h2 {
+    flex: 0 0 auto;
+    margin: 0 0 14px;
+    padding: 0 0 14px;
+    background: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+    color: white;
+    font-size: clamp(19px, 1.8vw, 22px);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+ 
+/* ----- Artikelliste ----- */
 .basket-items {
     flex: 1 1 auto;
     min-height: 0;
+    padding-right: 6px;
+    margin-right: -4px;
     overflow-y: auto;
     overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.6) transparent;
+    max-height: 10vh; /* maximale Höhe der Artikelliste, danach scrollt sie */
 }
-
+ 
+.basket-items::-webkit-scrollbar {
+    width: 6px;
+}
+ 
+.basket-items::-webkit-scrollbar-track {
+    background: transparent;
+}
+ 
+.basket-items::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 10px;
+    border: none;
+}
+ 
+/* ----- Einzelner Artikel als Karte ----- */
 .basket-item {
     min-width: 0;
-    padding: 12px 0;
-    border-bottom: 1px solid #eee;
+    margin: 0 0 10px;
+    padding: 12px 14px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
     overflow-wrap: anywhere;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
-
+ 
+.basket-item:last-child {
+    margin-bottom: 0;
+}
+ 
+.basket-item:hover {
+    background-color: rgba(0, 0, 0, 0.18);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+ 
 .basket-name {
-    margin-bottom: 8px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
+    margin-bottom: 10px;
     color: white;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
-
+ 
+/* ----- Mengen-Steuerung ----- */
 .basket-controls {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 10px;
     min-width: 0;
+    color: white;
 }
-
+ 
 .basket-controls button {
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
     padding: 0;
-    border: none;
+    border: 2px solid rgba(255, 255, 255, 0.35);
     border-radius: 50%;
     background: #111;
     color: white;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        background-color 0.16s ease;
 }
-
+ 
+.basket-controls button:hover {
+    background: #333;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+ 
+.basket-controls button:active {
+    transform: scale(0.92);
+}
+ 
+.basket-controls button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+ 
+/* Anzahl zwischen den Buttons */
+.basket-controls span {
+    min-width: 24px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+ 
+/* Preis als Pille */
 .basket-controls strong {
-    margin-left: auto;
     min-width: 0;
-    overflow-wrap: anywhere;
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.22);
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
 }
-
+ 
+/* ----- Fußbereich ----- */
 .basket-footer {
     flex: 0 0 auto;
+    padding-top: 6px;
 }
-
+ 
 .basket hr {
-    margin: 20px 0;
-
+    margin: 16px 0 14px;
     border: none;
-    border-top: 1px solid #eee;
+    border-top: 2px dashed rgba(255, 255, 255, 0.4);
 }
-
+ 
 .basket p {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
     min-width: 0;
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: white;
+    font-size: 15px;
+    line-height: 1.45;
 }
-
+ 
 .basket p span {
     min-width: 0;
     overflow-wrap: anywhere;
 }
-
+ 
 .basket .total {
-    color: #111;
-    font-size: 18px;
-    font-weight: bold;
+    margin: 6px 0 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.22);
     color: white;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.2px;
 }
+ 
+/* ----- Buttons ----- */
 .checkout-button,
-.order-button {
+.order-button,
+.clear-button {
     display: block;
-
     width: 100%;
     max-width: 100%;
     min-width: 0;
-
-    padding: 14px;
-
+    margin-top: 10px;
+    padding: 14px 16px;
     border: none;
-    border-radius: 8px;
-
-    background: #111;
+    border-radius: 14px;
     color: white;
-
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
-
+    letter-spacing: 0.4px;
     overflow-wrap: anywhere;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        background-color 0.2s ease;
 }
-
-.checkout-button {
-    margin-top: 15px;
-}
-
+ 
+.checkout-button,
 .order-button {
-    margin-top: 25px;
+    background: #111;
 }
-
+ 
 .checkout-button:hover,
 .order-button:hover {
     background: #333;
 }
-
-/* ===== WARENKORB LEEREN ===== */
-
+ 
+/* Warenkorb leeren */
 .clear-button {
-    display: block;
-
-    width: 100%;
-    max-width: 100%;
-
-    padding: 14px;
-
-    margin-top: 10px;
     margin-bottom: 10px;
-
     background-color: #e53935;
-    color: white;
-
-    border: none;
-    border-radius: 8px;
-
-    font-size: 16px;
-    font-weight: bold;
-
     cursor: pointer;
-
-    transition:
-        background-color 0.2s ease,
-        transform 0.1s ease;
 }
-
+ 
 .clear-button:hover {
     background-color: #c62828;
 }
-
+ 
+.checkout-button:hover,
+.order-button:hover,
+.clear-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+ 
+.checkout-button:active,
+.order-button:active,
 .clear-button:active {
     transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
-
+ 
+.checkout-button:focus-visible,
+.order-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+ 
 .clear-button:focus-visible {
     outline: 3px solid #111;
     outline-offset: 3px;
 }
-
-
+ 
+/* ----- Warenkorb: Responsive ----- */
+@media screen and (max-width: 1100px) {
+    .basket {
+        flex-basis: 280px;
+        width: 280px;
+        padding: 18px;
+    }
+}
+ 
+@media screen and (max-width: 768px) {
+    .basket {
+        position: static;
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 16px;
+        height: auto;
+        min-height: 0;
+        max-height: calc(100dvh - 12px);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+ 
+    .basket h2 {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        font-size: 17px;
+    }
+ 
+    .basket-item {
+        padding: 10px 12px;
+        border-radius: 12px;
+    }
+ 
+    .basket-name {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+ 
+    .basket-controls button {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+ 
+    .basket hr {
+        margin: 12px 0;
+    }
+ 
+    .basket p {
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+ 
+    .basket .total {
+        padding: 10px 12px;
+        font-size: 17px;
+    }
+ 
+    .checkout-button,
+    .order-button,
+    .clear-button {
+        margin-top: 8px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+}
+ 
+@media screen and (max-width: 480px) {
+    .basket {
+        padding: 12px;
+        border-radius: 14px;
+    }
+ 
+    .basket h2 {
+        font-size: 16px;
+    }
+ 
+    .basket-name {
+        font-size: 13px;
+    }
+ 
+    .basket-controls {
+        gap: 7px;
+    }
+ 
+    .basket-controls button {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+ 
+    .basket-controls span {
+        font-size: 14px;
+    }
+ 
+    .basket-controls strong {
+        padding: 3px 8px;
+        font-size: 13px;
+    }
+ 
+    .basket p {
+        gap: 6px;
+        font-size: 13px;
+    }
+ 
+    .basket .total {
+        font-size: 16px;
+    }
+ 
+    .checkout-button,
+    .order-button,
+    .clear-button {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+}
+ 
+@media screen and (max-width: 350px) {
+    .basket {
+        padding: 10px;
+    }
+ 
+    .basket-item {
+        padding: 8px 10px;
+    }
+ 
+    .basket-controls {
+        gap: 5px;
+    }
+}
+ 
+ 
+/* =========================================================
+   CHECKOUT
+   ========================================================= */
+ 
 .checkout-overlay {
     display: none;
-
+ 
     position: fixed;
     inset: 0;
-
+ 
     width: 100%;
     height: 100vh;
     height: 100dvh;
-
+ 
     justify-content: center;
     align-items: center;
-
+ 
     padding: 20px;
-
+ 
     background: rgba(0, 0, 0, 0.55);
-
+ 
     z-index: 1000;
-
+ 
     overflow-x: clip;
     overflow-y: auto;
 }
-
+ 
 .checkout-box {
     position: relative;
-
+ 
     width: 100%;
     max-width: 480px;
     min-width: 0;
-
+ 
     max-height: calc(100vh - 40px);
     max-height: calc(100dvh - 40px);
-
+ 
     padding: 30px;
-
+ 
     background: white;
     border-radius: 18px;
-
+ 
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-
+ 
     overflow-x: clip;
     overflow-y: auto;
 }
-
+ 
 .checkout-box h2 {
     margin: 0 35px 10px 0;
     padding: 0;
-
+ 
     background: none;
-
+ 
     font-size: clamp(21px, 2.5vw, 26px);
-
+ 
     overflow-wrap: anywhere;
 }
-
+ 
 .checkout-total {
     margin-bottom: 25px;
     color: #555;
     overflow-wrap: anywhere;
 }
-
+ 
 .checkout-box label {
     display: block;
-
+ 
     margin-top: 15px;
     margin-bottom: 6px;
-
+ 
     font-size: 14px;
     font-weight: bold;
-
+ 
     overflow-wrap: anywhere;
 }
-
+ 
 .checkout-box input {
     display: block;
-
+ 
     width: 100%;
     max-width: 100%;
     min-width: 0;
-
+ 
     padding: 13px;
-
+ 
     border: 1px solid #ddd;
     border-radius: 8px;
-
+ 
     font-size: 16px;
 }
-
+ 
 .checkout-box input:focus {
     outline: none;
     border-color: #111;
 }
-
+ 
 .close-button {
     position: absolute;
     top: 15px;
     right: 15px;
-
+ 
     width: 35px;
     height: 35px;
-
+ 
     padding: 0;
-
+ 
     border: none;
     border-radius: 50%;
-
+ 
     background: #eee;
     color: #222;
-
+ 
     font-size: 24px;
 }
-
+ 
 .close-button:hover {
     background: #ddd;
 }
-
-
+ 
+ 
+/* =========================================================
+   FOOTER
+   ========================================================= */
+ 
 .footer {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-
+ 
     margin-top: 48px;
-
+ 
     padding:
         clamp(28px, 5vw, 52px)
         clamp(16px, 4vw, 40px)
         18px;
-
+ 
     background: #111;
     color: #fff;
-
+ 
     text-align: center;
-
+ 
     overflow-wrap: anywhere;
     border-top: none;
 }
-
+ 
 .footer-inner {
     width: 100%;
     max-width: 1200px;
     min-width: 0;
-
+ 
     margin: 0 auto;
 }
-
+ 
 .footer-content {
     display: grid;
-
+ 
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
+ 
     gap: clamp(20px, 4vw, 48px);
-
+ 
     padding-bottom: 30px;
 }
-
+ 
 .footer-section {
     min-width: 0;
 }
-
+ 
 .footer-section h2,
 .footer-section h3 {
     margin: 0 0 14px;
-
+ 
     color: #b6b634;
-
+ 
     font-size: clamp(16px, 1.5vw, 19px);
     line-height: 1.3;
-
+ 
     text-align: center;
 }
-
+ 
 .footer-section p {
     margin: 0 0 10px;
-
+ 
     color: #ddd;
-
+ 
     font-size: 14px;
     line-height: 1.7;
-
+ 
     text-align: center;
 }
-
+ 
 .footer-links {
     display: flex;
     flex-direction: column;
     align-items: center;
-
+ 
     gap: 9px;
 }
-
+ 
 .footer a {
     display: inline-block;
-
+ 
     max-width: 100%;
-
+ 
     color: #eee;
-
+ 
     font-size: 14px;
     line-height: 1.5;
-
+ 
     text-decoration: none;
     text-align: center;
-
+ 
     overflow-wrap: anywhere;
-
+ 
     transition: color 0.2s ease;
 }
-
+ 
 .footer a:hover,
 .footer a:focus-visible {
     color: #b6b634;
-
+ 
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-
+ 
 .footer-bottom {
     display: flex;
-
+ 
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
+ 
     gap: 10px 20px;
-
+ 
     padding-top: 18px;
-
+ 
     border-top: 1px solid #383838;
 }
-
+ 
 .footer-bottom p {
     margin: 0;
-
+ 
     color: #aaa;
-
+ 
     font-size: 13px;
     line-height: 1.6;
-
+ 
     text-align: center;
 }
-
+ 
 .footer-bottom a {
     color: #b6b634;
     font-size: 13px;
 }
-
-
+ 
+ 
+/* =========================================================
+   RESPONSIVE (ohne Warenkorb – der steht oben im Warenkorb-Block)
+   ========================================================= */
+ 
 @media screen and (max-width: 1100px) {
-
+ 
     .container {
         gap: 20px;
         padding-inline: 20px;
     }
-
-    .basket {
-        flex-basis: 290px;
-        width: 290px;
-        padding: 18px;
-    }
-
+ 
     .menu-item img {
         flex-basis: 160px;
         width: 160px;
         height: 135px;
     }
 }
-
-
+ 
+ 
 @media screen and (max-width: 768px) {
-
+ 
     header {
         height: 300px;
         min-height: 260px;
         margin-bottom: 150px;
-
+ 
         background-size: cover;
         background-position: center;
     }
-
+ 
     .logo {
         width: clamp(220px, 40vw, 300px);
         height: clamp(226px, 41.2vw, 309px);
         max-width: 90%;
     }
-
+ 
     .logo1 {
         width: min(480px, 100%);
         margin: 0 auto 8px;
     }
-
+ 
     .List {
         margin-top: 0;
         margin-bottom: 14px;
     }
-
+ 
     .container {
         flex-direction: column;
         align-items: stretch;
-
+ 
         gap: 20px;
-
+ 
         width: 100%;
         max-width: 100%;
-
+ 
         padding-inline: 16px;
     }
-
-    .menu,
-    .basket {
+ 
+    .menu {
         flex: 1 1 auto;
-
+ 
         width: 100%;
         max-width: 100%;
         min-width: 0;
     }
-
-    .basket {
-        position: static;
-        margin: 0;
-        padding: 16px;
-        height: auto;
-        max-height: none;
-        overflow: visible;
-    }
-
-    .basket-items {
-        flex: 0 0 auto;
-        overflow: visible;
-    }
-
+ 
     .menu-item {
         gap: 12px;
     }
-
+ 
     .menu-item img {
         flex: 0 1 160px;
-
+ 
         width: 35%;
         max-width: 160px;
         min-width: 0;
-
+ 
         height: clamp(100px, 18vw, 140px);
     }
-
+ 
     .checkout-overlay {
         padding: 12px;
     }
-
+ 
     .checkout-box {
         max-height: calc(100vh - 24px);
         max-height: calc(100dvh - 24px);
-
+ 
         padding: 24px;
     }
-
+ 
     /* FOOTER */
-
+ 
     .footer {
         margin-top: 35px;
         padding: 30px 18px 16px;
     }
-
+ 
     .footer-content {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
+ 
         gap: 26px 20px;
-
+ 
         padding-bottom: 24px;
     }
-
+ 
     .footer-bottom {
         align-items: center;
         flex-direction: column;
         gap: 8px;
     }
 }
-
+ 
 @media screen and (max-width: 600px) {
-
+ 
     header {
         height: 270px;
         min-height: 240px;
-
+ 
         margin-bottom: 135px;
         padding: 18px;
     }
-
+ 
     .logo {
         width: clamp(220px, 50vw, 280px);
         height: clamp(226px, 51.5vw, 288px);
         max-width: 90%;
     }
-
+ 
     .logo1 {
         width: 100%;
         max-width: 480px;
         height: auto;
         margin: 0 auto 8px;
     }
-
+ 
     .List {
         padding-inline: 12px;
         margin-bottom: 12px;
     }
-
+ 
     .List h2 {
         font-size: clamp(21px, 5vw, 25px);
     }
-
+ 
     .container {
         padding-inline: 12px;
         gap: 18px;
     }
-
+ 
     .category-title {
         font-size: 21px;
         margin: 20px 0 12px;
     }
-
+ 
     .category-slider {
         gap: 8px;
         padding: 12px;
     }
-
+ 
     .category-slider button {
         padding: 10px 16px;
     }
-
+ 
     .category-banner {
         height: 160px;
     }
-
+ 
     .food-category {
         margin-bottom: 25px;
     }
-
+ 
     .menu-item {
         gap: 10px;
-
+ 
         padding: 12px;
         margin-bottom: 13px;
-
+ 
         border-radius: 12px;
     }
-
+ 
     .menu-item img {
         flex: 0 1 35%;
-
+ 
         width: 35%;
         max-width: 145px;
         min-width: 0;
-
+ 
         height: clamp(90px, 20vw, 125px);
     }
-
+ 
     .menu-item h3 {
         font-size: clamp(15px, 3.5vw, 18px);
     }
-
+ 
     .menu-item p {
         font-size: clamp(12px, 3vw, 14px);
     }
-
+ 
     .menu-item .price {
         font-size: 15px;
     }
-
+ 
     .quantity-buttons {
         gap: 6px;
     }
-
+ 
     .quantity-buttons button {
         flex-basis: 36px;
-
+ 
         width: 36px;
         height: 36px;
     }
-
-    .basket {
-        padding: 16px;
-        border-radius: 12px;
-    }
-
-    .basket h2 {
-        font-size: 20px;
-    }
-
+ 
     .checkout-overlay {
         padding: 10px;
     }
-
+ 
     .checkout-box {
         width: 100%;
         max-width: 480px;
-
+ 
         padding: 24px 18px;
-
+ 
         border-radius: 14px;
     }
-
+ 
     .checkout-box h2 {
         font-size: 22px;
     }
-
+ 
     .footer {
         margin-top: 28px;
         padding: 26px 16px 14px;
     }
-
+ 
     .footer-content {
         grid-template-columns: minmax(0, 1fr);
-
+ 
         gap: 22px;
         padding-bottom: 20px;
     }
-
+ 
     .footer-section h2,
     .footer-section h3 {
         margin-bottom: 9px;
         font-size: 17px;
     }
-
+ 
     .footer-section p,
     .footer a {
         font-size: 14px;
     }
-
+ 
     .footer-bottom {
         padding-top: 14px;
     }
-
+ 
     .footer-bottom p,
     .footer-bottom a {
         font-size: 12px;
     }
 }
-
-
+ 
+ 
 @media screen and (max-width: 480px) {
-
+ 
     html,
     body {
         width: 100%;
@@ -1103,7 +1316,7 @@ header p {
         min-width: 320px;
         overflow-x: hidden;
     }
-
+ 
     .all,
     .content,
     .menu-section {
@@ -1112,334 +1325,264 @@ header p {
         min-width: 0;
         overflow-x: clip;
     }
-
+ 
     header {
         height: 230px;
         min-height: 230px;
-
+ 
         margin-bottom: 115px;
         padding: 12px;
-
+ 
         background-position: center;
     }
-
+ 
     header h1 {
         font-size: 23px;
         line-height: 1.2;
     }
-
+ 
     header p {
         font-size: 12px;
         line-height: 1.4;
     }
-
+ 
     .logo {
         width: 190px;
         height: 195px;
         max-width: 85%;
         padding: 5px;
     }
-
+ 
     .logo1 {
         width: 100%;
         max-width: 100%;
         height: auto;
         margin: 0 auto 8px;
     }
-
+ 
     .List {
         width: 100%;
         padding: 0 10px;
         margin-bottom: 10px;
     }
-
+ 
     .List h2 {
         font-size: 19px;
         line-height: 1.3;
     }
-
+ 
     .category-title {
         font-size: 18px;
         line-height: 1.3;
         margin: 15px 0 10px;
     }
-
+ 
     .category-slider {
         width: 100%;
         gap: 7px;
-
+ 
         padding: 10px;
         margin-bottom: 12px;
-
+ 
         overflow-x: auto;
         overscroll-behavior-x: contain;
     }
-
+ 
     .category-slider button {
         flex-shrink: 0;
-
+ 
         padding: 9px 13px;
         font-size: 12px;
     }
-
+ 
     .food-category {
         width: 100%;
         min-width: 0;
         margin-bottom: 20px;
     }
-
+ 
     .category-banner {
         width: 100%;
         height: 125px;
-
+ 
         margin: 15px 0;
-
+ 
         border-radius: 10px;
     }
-
+ 
     .category-banner h2 {
         left: 8px;
         bottom: 8px;
-
+ 
         padding: 7px 10px;
-
+ 
         font-size: 17px;
     }
-
+ 
     .container {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-
+ 
         gap: 15px;
-
+ 
         width: 100%;
         max-width: 100%;
         min-width: 0;
-
+ 
         padding: 0 8px;
     }
-
+ 
     .menu {
         width: 100%;
         max-width: 100%;
         min-width: 0;
         flex: 1 1 auto;
     }
-
+ 
     .menu-item {
         display: flex;
         flex-direction: row;
-
+ 
         align-items: flex-start;
         justify-content: space-between;
-
+ 
         gap: 7px;
-
+ 
         width: 100%;
         max-width: 100%;
         min-width: 0;
-
+ 
         padding: 9px;
         margin-bottom: 10px;
-
+ 
         border-radius: 10px;
     }
-
+ 
     .menu-info {
         flex: 1 1 0;
-
+ 
         width: 0;
         max-width: 100%;
         min-width: 0;
     }
-
+ 
     .menu-item h3 {
         font-size: 14px;
         line-height: 1.25;
-
+ 
         margin-bottom: 5px;
-
+ 
         overflow-wrap: anywhere;
     }
-
+ 
     .menu-item p {
         font-size: 11px;
         line-height: 1.4;
-
+ 
         margin-bottom: 5px;
-
+ 
         overflow-wrap: anywhere;
     }
-
+ 
     .menu-item .price {
         font-size: 13px;
         margin-top: 7px;
     }
-
+ 
     .menu-item img {
         flex: 0 0 85px;
-
+ 
         width: 85px;
         max-width: 85px;
         min-width: 0;
-
+ 
         height: 85px;
-
+ 
         object-fit: cover;
         border-radius: 8px;
     }
-
+ 
     .quantity-buttons {
         display: flex;
         flex-wrap: wrap;
-
+ 
         gap: 5px;
         margin-top: 7px;
     }
-
+ 
     .quantity-buttons button {
         flex: 0 0 30px;
-
+ 
         width: 30px;
         height: 30px;
-
+ 
         font-size: 17px;
     }
-
-    .basket {
-        position: static;
-
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-
-        flex: 1 1 auto;
-
-        padding: 12px;
-        margin: 0;
-
-        border-radius: 10px;
-    }
-
-    .basket h2 {
-        font-size: 18px;
-        margin-bottom: 12px;
-    }
-
-    .basket-item {
-        padding: 10px 0;
-    }
-
-    .basket-name {
-        font-size: 13px;
-    }
-
-    .basket-controls {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-
-        gap: 5px;
-    }
-
-    .basket-controls button {
-        flex: 0 0 27px;
-
-        width: 27px;
-        height: 27px;
-
-        font-size: 13px;
-    }
-
-    .basket-controls strong {
-        margin-left: auto;
-        font-size: 12px;
-    }
-
-    .basket p {
-        font-size: 13px;
-        gap: 6px;
-    }
-
-    .basket .total {
-        font-size: 16px;
-    }
-
-    .checkout-button,
-    .order-button,
-    .clear-button {
-        width: 100%;
-        max-width: 100%;
-
-        padding: 12px 8px;
-
-        font-size: 13px;
-    }
-
+ 
     .checkout-overlay {
         padding: 8px;
         align-items: center;
         justify-content: center;
     }
-
+ 
     .checkout-box {
         width: 100%;
         max-width: 100%;
         min-width: 0;
-
+ 
         max-height: calc(100dvh - 16px);
-
+ 
         padding: 20px 12px;
-
+ 
         border-radius: 12px;
     }
-
+ 
     .checkout-box h2 {
         font-size: 19px;
         margin-right: 30px;
     }
-
+ 
     .checkout-total {
         font-size: 13px;
         margin-bottom: 18px;
     }
-
+ 
     .checkout-box label {
         font-size: 13px;
     }
-
+ 
     .checkout-box input {
         width: 100%;
         min-width: 0;
-
+ 
         padding: 11px 9px;
-
+ 
         font-size: 16px;
     }
-
+ 
     .close-button {
         top: 8px;
         right: 8px;
-
+ 
         width: 30px;
         height: 30px;
-
+ 
         font-size: 20px;
     }
-
+ 
     .footer {
         width: 100%;
         max-width: 100%;
         min-width: 0;
-
+ 
         margin-top: 25px;
         padding: 22px 10px 14px;
-
+ 
         text-align: center;
         overflow-wrap: anywhere;
     }
-
+ 
     .footer-inner,
     .footer-content,
     .footer-section,
@@ -1449,277 +1592,376 @@ header p {
         max-width: 100%;
         min-width: 0;
     }
-
+ 
     .footer-content {
         display: grid;
-
+ 
         grid-template-columns: minmax(0, 1fr);
-
+ 
         gap: 18px;
         padding-bottom: 18px;
     }
-
+ 
     .footer-section h2,
     .footer-section h3 {
         font-size: 16px;
         margin-bottom: 8px;
     }
-
+ 
     .footer-section p,
     .footer a {
         font-size: 12px;
-
+ 
         overflow-wrap: anywhere;
         word-break: break-word;
     }
-
+ 
     .footer-links {
         align-items: center;
     }
-
+ 
     .footer-bottom {
         display: flex;
-
+ 
         flex-direction: column;
         align-items: center;
         justify-content: center;
-
+ 
         gap: 7px;
         padding-top: 12px;
     }
-
+ 
     .footer-bottom p,
     .footer-bottom a {
         font-size: 11px;
         overflow-wrap: anywhere;
     }
 }
-
-
+ 
+ 
 @media screen and (max-width: 350px) {
-
+ 
     header {
         padding: 10px;
     }
-
+ 
     header h1 {
         font-size: 21px;
     }
-
+ 
     .logo {
         width: 180px;
         height: 185px;
         max-width: 85%;
         padding: 5px;
     }
-
+ 
     .container {
         padding-inline: 8px;
     }
-
+ 
     .menu-item {
         gap: 6px;
         padding: 7px;
     }
-
+ 
     .menu-item img {
         flex: 0 0 75px;
-
+ 
         width: 75px;
         height: 78px;
     }
-
+ 
     .menu-item h3 {
         font-size: 13px;
     }
-
+ 
     .menu-item p {
         font-size: 10px;
     }
-
+ 
     .menu-item .price {
         font-size: 12px;
     }
-
+ 
     .quantity-buttons {
         gap: 4px;
     }
-
+ 
     .quantity-buttons button {
         flex: 0 0 28px;
-
+ 
         width: 28px;
         height: 28px;
-
+ 
         font-size: 16px;
     }
-
-    .basket {
-        padding: 10px;
-    }
-
-    .basket h2 {
-        font-size: 17px;
-    }
-
-    .basket-controls {
-        gap: 5px;
-    }
-
+ 
     .checkout-box {
         padding: 18px 10px;
     }
-
+ 
     .footer {
         padding-left: 10px;
         padding-right: 10px;
     }
 }
-
-
+ 
+ 
 @media screen and (min-width: 1440px) {
-
+ 
     .logo1 {
         width: 480px;
     }
 }
-
-
+ 
+ 
 @media (prefers-reduced-motion: reduce) {
-
+ 
     html {
         scroll-behavior: auto;
     }
-
+ 
     .footer a,
-    .clear-button {
+    .clear-button,
+    .checkout-button,
+    .order-button,
+    .basket-item,
+    .basket-controls button {
         transition: none;
     }
 }
-
-
-@media screen and (max-width: 768px) {
-    .basket {
-        display: flex;
-        flex-direction: column;
-        height: min(420px, calc(100dvh - 24px));
-        max-height: calc(100dvh - 24px);
-        min-height: 280px;
-        overflow: hidden;
-    }
-
-    .basket h2,
-    .basket-footer {
-        flex: 0 0 auto;
-    }
-
-    .basket-items {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        overflow-x: hidden;
-        overscroll-behavior: contain;
-        -webkit-overflow-scrolling: touch;
-    }
+ 
+ 
+/* =========================================================
+   WARENKORB: PRODUKT ENTFERNEN-BUTTON
+   ========================================================= */
+ 
+.basket-name small {
+    display: block;
+    margin-top: 2px;
+    color: white;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.85;
 }
-
-@media screen and (min-width: 769px) {
-    .basket {
-        flex: 0 0 280px;
-        width: 280px;
-        padding: 14px;
-        height: min(420px, calc(100vh - 40px));
-        max-height: calc(100vh - 40px);
+ 
+.basket-controls .remove-item-button {
+    background: #e53935;
+    border-color: rgba(255, 255, 255, 0.35);
+    font-size: 14px;
+}
+ 
+.basket-controls .remove-item-button:hover {
+    background: #c62828;
+}
+ 
+.basket-controls .remove-item-button:focus-visible {
+    outline: 3px solid #111;
+    outline-offset: 2px;
+}
+ 
+ 
+/* =========================================================
+   FOOTER-LEISTE + WARENKORB ALS AUSFAHRBARER DIALOG
+   (auf allen Bildschirmgrößen)
+   ========================================================= */
+ 
+:root {
+    --bar-h: 68px;
+}
+ 
+body {
+    padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 16px);
+}
+ 
+/* ----- Leiste unten ----- */
+.basket-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+ 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+ 
+    width: 100%;
+    max-width: none;
+    min-height: var(--bar-h);
+    margin: 0;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+ 
+    border: none;
+    border-top: 2px solid #b6b634;
+    border-radius: 0;
+    background: #111;
+    color: white;
+    text-align: left;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+}
+ 
+.basket-bar:hover {
+    background: #1c1c1c;
+}
+ 
+.basket-bar:focus-visible {
+    outline: 3px solid #b6b634;
+    outline-offset: -3px;
+}
+ 
+.basket-bar-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+ 
+.basket-bar-info span {
+    color: #ddd;
+    font-size: 12px;
+    line-height: 1.3;
+}
+ 
+.basket-bar-info strong {
+    font-size: 18px;
+    line-height: 1.3;
+}
+ 
+.basket-bar-action {
+    flex: 0 0 auto;
+    padding: 11px 20px;
+    border-radius: 25px;
+    background: #b6b634;
+    color: #000;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+ 
+.basket-bar:hover .basket-bar-action {
+    background: #d0d04a;
+}
+ 
+/* ----- Abgedunkelter Hintergrund ----- */
+.basket-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 997;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+ 
+.basket-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+ 
+body.basket-open {
+    overflow: hidden;
+}
+ 
+/* ----- Warenkorb: fährt über der Leiste hoch ----- */
+.basket {
+    position: fixed;
+    top: auto;
+    left: 50%;
+    bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+    z-index: 998;
+ 
+    display: flex;
+    flex: none;
+    width: min(520px, 100%);
+    max-width: 100%;
+    max-height: calc(100dvh - var(--bar-h) - env(safe-area-inset-bottom, 0px) - 16px);
+    margin: 0;
+ 
+    border-radius: 22px 22px 0 0;
+    overflow: hidden;
+ 
+    transform: translate(-50%, 110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        transform 0.3s ease,
+        visibility 0.3s ease;
+}
+ 
+.basket.open {
+    transform: translate(-50%, 0);
+    visibility: visible;
+    pointer-events: auto;
+}
+ 
+/* kleiner Griff oben */
+.basket::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 44px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.6);
+}
+ 
+.basket .basket-items {
+    max-height: 40vh;
+}
+ 
+.basket h2 {
+    padding-right: 44px;
+}
+ 
+.basket-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 1;
+ 
+    display: grid;
+    place-items: center;
+ 
+    width: 34px;
+    height: 34px;
+    padding: 0;
+ 
+    border: none;
+    border-radius: 50%;
+    background: #111;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+}
+ 
+.basket-close:hover {
+    background: #333;
+}
+ 
+.basket-close:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+ 
+@media screen and (max-width: 480px) {
+    .basket-bar {
+        padding-left: 14px;
+        padding-right: 14px;
     }
-
-    .basket h2 {
-        font-size: 19px;
-        margin-bottom: 12px;
-    }
-
-    .basket-item {
-        padding: 8px 0;
-    }
-
-    .basket hr {
-        margin: 12px 0;
-    }
-
-    .checkout-button,
-    .order-button,
-    .clear-button {
-        padding: 10px;
+ 
+    .basket-bar-action {
+        padding: 10px 16px;
         font-size: 14px;
     }
-
-    .checkout-button,
-    .order-button {
-        margin-top: 10px;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    .basket,
+    .basket-backdrop {
+        transition: none;
     }
 }
-
-
-@media screen and (max-width: 768px) {
-    .basket {
-        width: 100%;
-        max-width: 100%;
-        padding: 12px;
-        height: min(300px, calc(100dvh - 24px));
-        max-height: calc(100dvh - 24px);
-        min-height: 0;
-        overflow: hidden;
-    }
-
-    .basket h2 {
-        font-size: 17px;
-        margin-bottom: 8px;
-    }
-
-    .basket-item {
-        padding: 7px 0;
-    }
-
-    .basket-name {
-        font-size: 13px;
-        margin-bottom: 5px;
-    }
-
-    .basket-controls {
-        gap: 5px;
-    }
-
-    .basket hr {
-        margin: 10px 0;
-    }
-
-    .basket p {
-        margin-bottom: 7px;
-        font-size: 13px;
-    }
-
-    .basket .total {
-        font-size: 15px;
-    }
-
-    .checkout-button,
-    .order-button,
-    .clear-button {
-        padding: 9px 8px;
-        font-size: 13px;
-    }
-
-    .checkout-button,
-    .order-button,
-    .clear-button {
-        margin-top: 7px;
-    }
-
-    .basket-items {
-        flex: 1 1 auto;
-        min-height: 0;
-        overflow-y: auto;
-        overflow-x: hidden;
-        overscroll-behavior: contain;
-        -webkit-overflow-scrolling: touch;
-    }
-}
+ 
+ 
