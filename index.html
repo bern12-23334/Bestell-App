@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 
@@ -9,7 +8,6 @@
     <title>Burger House</title>
 
     <link rel="icon" type="image/png" href="fotos/logo.png">
-
     <link rel="stylesheet" href="style.css">
 
     <script src="dbs.js" defer></script>
@@ -21,34 +19,27 @@
 <body>
 
     <header>
-
         <div class="logo">
             <img src="fotos/logo.png" alt="Burger House">
         </div>
-
     </header>
 
     <main class="all">
 
-
         <section class="content">
-
             <div class="logo1">
                 <img src="fotos/name.png" alt="Burger House">
             </div>
-
         </section>
 
         <section class="menu-section">
 
             <div class="List">
-
                 <h2>Unsere Speisekarte</h2>
 
                 <p>
                     Entdecke unsere Burger, Beilagen und Getränke.
                 </p>
-
             </div>
 
             <nav
@@ -59,23 +50,30 @@
 
             <div class="container">
 
-
-                <div
-                    class="menu"
-                    id="menu">
-                </div>
+                <div class="menu" id="menu"></div>
 
                 <aside class="basket">
 
                     <h2>Dein Warenkorb</h2>
 
+                    <div class="basket-restaurant">
+                        <strong>Burger House</strong>
+                        <span id="basketCountLabel">0 Artikel</span>
+                    </div>
+
                     <div
                         class="basket-items"
                         id="basketItems">
-
                     </div>
 
                     <div class="basket-footer">
+
+                        <button
+                            type="button"
+                            class="basket-more"
+                            onclick="closeBasket()">
+                            ＋ Weitere Artikel hinzufügen
+                        </button>
 
                         <hr>
 
@@ -87,14 +85,13 @@
                             </span>
                         </p>
 
-                         <p>
+                        <p>
                             <span>Lieferkosten:</span>
 
                             <span>
                                 <span id="delivery">4.99</span> €
                             </span>
                         </p>
-
 
                         <p class="total">
                             <span>Gesamt:</span>
@@ -118,9 +115,51 @@
                             class="checkout-button"
                             onclick="checkout()">
 
-                            Jetzt kaufen
+                            <span id="basketCheckoutCount">0</span>
+
+                            <span>Zur Kasse</span>
+
+                            <span id="basketCheckoutTotal">
+                                0.00 €
+                            </span>
 
                         </button>
+
+                        <div class="basket-category-links">
+
+                            <button
+                                type="button"
+                                class="basket-p-pizza"
+                                onclick="closeBasket(); scrollToCategory(0)"
+                                aria-label="Burger">
+                                🍔
+                            </button>
+
+                            <button
+                                type="button"
+                                class="basket-p-pizza"
+                                onclick="closeBasket(); scrollToCategory(1)"
+                                aria-label="Pizza">
+                                🍕
+                            </button>
+
+                            <button
+                                type="button"
+                                class="basket-p-pizza"
+                                onclick="closeBasket(); scrollToCategory(2)"
+                                aria-label="Kebab und Dürüm">
+                                🥙
+                            </button>
+
+                            <button
+                                type="button"
+                                class="basket-p-pizza"
+                                onclick="closeBasket(); scrollToCategory(3)"
+                                aria-label="Getränke">
+                                🥤
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -133,15 +172,9 @@
     </main>
 
     <footer class="footer">
-
-        <p>
-            © 2026 Burger House 
-        </p>
-
+        <p>© 2026 Burger House</p>
     </footer>
 
 </body>
 
 </html>
-
-
