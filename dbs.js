@@ -1,4 +1,4 @@
- let categories = [
+let categories = [
 
     {   
         name: "Burger und Sandwiches",

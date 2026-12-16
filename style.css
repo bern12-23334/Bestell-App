@@ -971,6 +971,19 @@ body.basket-open {
 .footer a:hover {
     color: #b6b634;
 }
+html:has(body.basket-open),
+body.basket-open {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+}
+
+.basket.open {
+    overscroll-behavior: contain;
+}
+
+.basket-backdrop.show {
+    touch-action: none;
+}
 
 @media screen and (max-width: 1100px) {
     .container {
@@ -1270,4 +1283,3 @@ body.basket-open {
         transition: none;
     }
 }
-

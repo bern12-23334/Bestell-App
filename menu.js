@@ -129,3 +129,4 @@ function scrollToCategory(index) {
 }
 
 document.addEventListener("DOMContentLoaded", init);
+

@@ -1,4 +1,3 @@
-
 function checkout() {
     const totalElement = document.getElementById("total");
 
@@ -90,18 +89,32 @@ function checkout() {
                 event.preventDefault();
 
                 const form = event.currentTarget;
+                const button = form.querySelector(".order-button");
 
+                if (button.disabled) return;
                 if (!form.reportValidity()) return;
+
+                button.disabled = true;
+                button.style.display = "none";
 
                 document.getElementById("orderMessage").textContent =
                     "Die  Bestellung ist bei uns eingegangen." +
                     "Sobald Ihre Bestellung zur Lieferung bereit ist, werden Sie per E-Mail benachrichtigt. Vielen Dank für Ihre Bestellung.";
+
+                clearBasket();
             }
         );
     }
 
     document.getElementById("formTotal").textContent =
         Number(totalElement.textContent || 0).toFixed(2);
+
+    const button = document.querySelector("#checkoutForm .order-button");
+
+    button.disabled = false;
+    button.style.display = "";
+
+    document.getElementById("orderMessage").textContent = "";
 
     overlay.style.display = "flex";
     document.body.style.overflow = "hidden";
@@ -117,5 +130,4 @@ function closeCheckout() {
     }
 
     document.body.style.overflow = "";
-} 
-
+}
