@@ -1,132 +1,80 @@
-function init() {
-    let menu = document.getElementById("menu");
-    let slider = document.getElementById("categorySlider");
-
-    if (!menu || !slider) {
-        return;
-    }
-
-    if (typeof categories === "undefined") {
-        return;
-    }
-
-    renderMenu();
+function getTemplate(id) {
+    return document.getElementById(id)
+        .content.firstElementChild.cloneNode(true);
 }
 
 function renderMenu() {
     let menu = document.getElementById("menu");
-
-    let html = "";
+    let slider = document.getElementById("categorySlider");
+    menu.innerHTML = "";
+    slider.innerHTML = "";
 
     for (let i = 0; i < categories.length; i++) {
-        let category = categories[i];
-
-        html += `
-            <section class="food-category" id="category-${i}">
-
-                <div class="category-banner">
-                    <img src="${category.image}" alt="${category.name}">
-                    <h2>${category.name}</h2>
-                </div>
-
-                <div class="category-dishes">
-        `;
-
-        for (let j = 0; j < category.items.length; j++) {
-            let item = category.items[j];
-            let price = Number(item.price).toFixed(2);
-
-            html += `
-                <article class="menu-item">
-
-                    <div class="menu-info">
-                        <h3>${item.name}</h3>
-
-                        <p>${item.description}</p>
-
-                        <p class="price">${price} €</p>
-
-                        <div class="quantity-buttons">
-
-                            <button type="button"
-                                onclick="remove('${item.name}')"
-                                aria-label="${item.name} entfernen">
-                                −
-                            </button>
-
-                            <button type="button"
-                                onclick="add('${item.name}', ${item.price})"
-                                aria-label="${item.name} hinzufügen">
-                                +
-                            </button>
-
-                        </div>
-                    </div>
-
-                    <img src="${item.image}" alt="${item.name}" loading="lazy">
-
-                </article>
-            `;
-        }
-
-        html += `
-                </div>
-            </section>
-        `;
+        menu.appendChild(renderCategory(categories[i], i));
+        slider.appendChild(renderButton(categories[i], i));
     }
-
-    menu.innerHTML = html;
-
-    renderCategorySlider();
 }
 
-function renderCategorySlider() {
-    let slider = document.getElementById("categorySlider");
+function renderCategory(category, index) {
+    let section = getTemplate("categoryTemplate");
+    section.id = "category-" + index;
+    section.querySelector("h2").textContent = category.name;
+    section.querySelector("img").src = category.image;
+    section.querySelector("img").alt = category.name;
 
-    let html = "";
-
-    for (let i = 0; i < categories.length; i++) {
-        let category = categories[i];
-        let active = "";
-
-        if (i === 0) {
-            active = "active";
-        }
-
-        html += `
-            <button type="button"
-                class="${active}"
-                onclick="scrollToCategory(${i})">
-                ${category.name}
-            </button>
-        `;
+    for (let item of category.items) {
+        section.querySelector(".category-dishes")
+            .appendChild(renderItem(item));
     }
+    return section;
+}
 
-    slider.innerHTML = html;
+function renderButton(category, index) {
+    let button = getTemplate("sliderTemplate");
+    button.textContent = category.name;
+    if (index === 0) button.classList.add("active");
+
+    button.onclick = function() {
+        scrollToCategory(index);
+    };
+    return button;
+}
+
+function renderItem(item) {
+    let row = getTemplate("itemTemplate");
+    row.querySelector("h3").textContent = item.name;
+    row.querySelector(".description").textContent = item.description;
+    row.querySelector(".price").textContent =
+        Number(item.price).toFixed(2) + " €";
+    row.querySelector("img").src = item.image;
+    row.querySelector("img").alt = item.name;
+    setupButtons(row, item);
+    return row;
+}
+
+function setupButtons(row, item) {
+    let buttons = row.querySelectorAll("button");
+
+    buttons[0].onclick = function() {
+        remove(item.name);
+    };
+
+    buttons[1].onclick = function() {
+        add(item.name, item.price);
+    };
 }
 
 function scrollToCategory(index) {
-    let target = document.getElementById("category-" + index);
+    let category = document.getElementById("category-" + index);
+    if (!category) return;
 
-    if (!target) {
-        return;
-    }
-
-    target.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    category.scrollIntoView({ behavior: "smooth" });
 
     let buttons = document.querySelectorAll("#categorySlider button");
 
     for (let i = 0; i < buttons.length; i++) {
-        if (i === index) {
-            buttons[i].classList.add("active");
-        } else {
-            buttons[i].classList.remove("active");
-        }
+        buttons[i].classList.toggle("active", i === index);
     }
 }
 
-document.addEventListener("DOMContentLoaded", init);
-
+document.addEventListener("DOMContentLoaded", renderMenu);

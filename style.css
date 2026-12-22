@@ -80,7 +80,11 @@ header {
     height: clamp(240px, 30vw, 420px);
     padding: 30px;
     margin-bottom: 165px;
-    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.05)), url("hero (5).png");
+    background-image: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.75),
+        rgba(0, 0, 0, 0.05)
+    ), url("hero (5).png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -107,14 +111,59 @@ header {
 }
 
 .logo1 {
-    width: min(480px, 100%);
-    margin: 0 auto 10px;
+    width: 100%;
+    margin: 0 auto 25px;
+    padding: 15px;
+    text-align: center;
 }
 
-.logo1 img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+.restaurant-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo1 h1 {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(32px, 6vw, 65px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.burger {
+    color: #b6b634;
+}
+
+.house {
+    color: white;
+}
+
+.rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.star {
+    color: #b6b634;
+    font-size: 25px;
+}
+
+.logo1 p {
+    margin: 10px 0 0;
+    color: white;
+    font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: 1px;
+    line-height: 1.5;
 }
 
 .all, .content, .menu-section {
@@ -172,7 +221,8 @@ header {
     color: black;
 }
 
-.food-category, [id^="category-"] {
+.food-category,
+[id^="category-"] {
     min-width: 0;
     margin-bottom: 35px;
     scroll-margin-top: 20px;
@@ -374,7 +424,8 @@ body.basket-open {
     opacity: 1;
 }
 
-.basket-restaurant span, #basketCountLabel {
+.basket-restaurant span,
+#basketCountLabel {
     color: white;
     font-size: 15px;
     font-weight: bold;
@@ -739,7 +790,8 @@ body.basket-open {
     border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.basket-p-pizza, .basket-category-links button {
+.basket-p-pizza,
+.basket-category-links button {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -846,7 +898,8 @@ body.basket-open {
     z-index: 1100;
 }
 
-.checkout-overlay.show, .checkout-overlay.open {
+.checkout-overlay.show,
+.checkout-overlay.open {
     display: flex;
 }
 
@@ -907,7 +960,8 @@ body.basket-open {
     resize: vertical;
 }
 
-.order-button, .checkout-box .checkout-button {
+.order-button,
+.checkout-box .checkout-button {
     display: block;
     width: 100%;
     margin-top: 20px;
@@ -971,6 +1025,7 @@ body.basket-open {
 .footer a:hover {
     color: #b6b634;
 }
+
 html:has(body.basket-open),
 body.basket-open {
     overflow: hidden !important;
@@ -1012,6 +1067,32 @@ body.basket-open {
     .logo {
         width: clamp(220px, 40vw, 300px);
         height: clamp(226px, 41.2vw, 309px);
+    }
+
+    .logo1 {
+        padding: 10px 15px;
+    }
+
+    .logo1 h1 {
+        font-size: 36px;
+        letter-spacing: 2px;
+    }
+
+    .restaurant-title {
+        gap: 10px;
+    }
+
+    .rating {
+        font-size: 14px;
+    }
+
+    .star {
+        font-size: 20px;
+    }
+
+    .logo1 p {
+        font-size: 15px;
+        letter-spacing: 0;
     }
 
     .container {
@@ -1171,7 +1252,8 @@ body.basket-open {
         font-size: 28px;
     }
 
-    .basket-p-pizza, .basket-category-links button {
+    .basket-p-pizza,
+    .basket-category-links button {
         font-size: 24px;
     }
 
@@ -1182,6 +1264,23 @@ body.basket-open {
 }
 
 @media screen and (max-width: 380px) {
+    .logo1 h1 {
+        font-size: 30px;
+        letter-spacing: 1px;
+    }
+
+    .logo1 p {
+        font-size: 13px;
+    }
+
+    .rating {
+        font-size: 13px;
+    }
+
+    .star {
+        font-size: 18px;
+    }
+
     .basket h2 {
         font-size: 20px;
     }
@@ -1282,4 +1381,98 @@ body.basket-open {
         animation: none;
         transition: none;
     }
+}
+
+@media screen and (min-width: 769px) {
+    .container {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .menu {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    .basket,
+    .basket.open {
+        position: sticky;
+        top: 20px;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        align-self: flex-start;
+        flex: 0 0 360px;
+        width: 360px;
+        height: auto;
+        max-height: calc(100dvh - var(--bar-h) - 40px);
+        margin: 25px 0 0;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+        border-radius: 14px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        transition: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .basket h2 {
+        padding: 20px 24px 12px;
+    }
+
+    .basket-restaurant {
+        padding-bottom: 16px;
+    }
+
+    .basket-items {
+        flex: 1 0 auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .basket-items:empty {
+        min-height: 120px;
+    }
+
+    .basket-footer {
+        flex-shrink: 0;
+    }
+
+    .basket-close,
+    .basket-backdrop,
+    .basket-backdrop.show {
+        display: none;
+    }
+
+    html:has(body.basket-open),
+    body.basket-open {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+        overscroll-behavior: auto;
+    }
+
+    html:has(.checkout-overlay[style*="flex"]),
+    body:has(.checkout-overlay[style*="flex"]),
+    html:has(.checkout-overlay.show),
+    html:has(.checkout-overlay.open),
+    body:has(.checkout-overlay.show),
+    body:has(.checkout-overlay.open) {
+        overflow: hidden !important;
+    }
+
+    #basketToggle {
+        display: none;
+    }
+
+    .basket-bar {
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+}
+.basket-bar #basketToggle {
+    display: flex;
 }

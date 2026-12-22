@@ -4,12 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Burger House</title>
-
-    <link rel="icon" type="image/png" href="fotos/logo.png">
+    <link rel="icon" href="fotos/logo.png">
     <link rel="stylesheet" href="style.css">
-
     <script src="dbs.js" defer></script>
     <script src="basket.js" defer></script>
     <script src="menu.js" defer></script>
@@ -17,7 +14,6 @@
 </head>
 
 <body>
-
     <header>
         <div class="logo">
             <img src="fotos/logo.png" alt="Burger House">
@@ -25,35 +21,33 @@
     </header>
 
     <main class="all">
-
         <section class="content">
             <div class="logo1">
-                <img src="fotos/name.png" alt="Burger House">
+                <div class="restaurant-title">
+                    <h1>
+                        <span class="burger">Burger</span>
+                        <span class="house">House</span>
+                    </h1>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span>4.8 (120)</span>
+                    </div>
+                </div>
+                <p>Entdecke unsere Burger, Beilagen und Getränke.</p>
             </div>
         </section>
 
         <section class="menu-section">
-
             <div class="List">
                 <h2>Unsere Speisekarte</h2>
-
-                <p>
-                    Entdecke unsere Burger, Beilagen und Getränke.
-                </p>
             </div>
-
-            <nav
-                class="category-slider"
-                id="categorySlider"
-                aria-label="Speisekarten-Kategorien">
-            </nav>
+            <nav class="category-slider" id="categorySlider"></nav>
 
             <div class="container">
-
                 <div class="menu" id="menu"></div>
 
                 <aside class="basket">
-
+                    <button class="basket-close" onclick="closeBasket()">×</button>
                     <h2>Dein Warenkorb</h2>
 
                     <div class="basket-restaurant">
@@ -61,120 +55,132 @@
                         <span id="basketCountLabel">0 Artikel</span>
                     </div>
 
-                    <div
-                        class="basket-items"
-                        id="basketItems">
-                    </div>
+                    <div class="basket-items" id="basketItems"></div>
 
                     <div class="basket-footer">
-
-                        <button
-                            type="button"
-                            class="basket-more"
-                            onclick="closeBasket()">
+                        <button class="basket-more" onclick="closeBasket()">
                             ＋ Weitere Artikel hinzufügen
                         </button>
-
                         <hr>
 
                         <p>
                             <span>Zwischensumme:</span>
-
-                            <span>
-                                <span id="subtotal">0.00</span> €
-                            </span>
+                            <span><span id="subtotal">0.00</span> €</span>
                         </p>
-
                         <p>
                             <span>Lieferkosten:</span>
-
-                            <span>
-                                <span id="delivery">4.99</span> €
-                            </span>
+                            <span><span id="delivery">0.00</span> €</span>
                         </p>
-
                         <p class="total">
                             <span>Gesamt:</span>
-
-                            <span>
-                                <span id="total">0.00</span> €
-                            </span>
+                            <span><span id="total">0.00</span> €</span>
                         </p>
 
-                        <button
-                            type="button"
-                            class="clear-button"
-                            onclick="clearBasket()">
+                        <button class="clear-button" onclick="clearBasket()">Warenkorb leeren</button>
 
-                            Warenkorb leeren
-
-                        </button>
-
-                        <button
-                            type="button"
-                            class="checkout-button"
-                            onclick="checkout()">
-
+                        <button class="checkout-button" onclick="checkout()">
                             <span id="basketCheckoutCount">0</span>
-
                             <span>Zur Kasse</span>
-
-                            <span id="basketCheckoutTotal">
-                                0.00 €
-                            </span>
-
+                            <span id="basketCheckoutTotal">0.00 €</span>
                         </button>
 
                         <div class="basket-category-links">
-
-                            <button
-                                type="button"
-                                class="basket-p-pizza"
-                                onclick="closeBasket(); scrollToCategory(0)"
-                                aria-label="Burger">
-                                🍔
-                            </button>
-
-                            <button
-                                type="button"
-                                class="basket-p-pizza"
-                                onclick="closeBasket(); scrollToCategory(1)"
-                                aria-label="Pizza">
-                                🍕
-                            </button>
-
-                            <button
-                                type="button"
-                                class="basket-p-pizza"
-                                onclick="closeBasket(); scrollToCategory(2)"
-                                aria-label="Kebab und Dürüm">
-                                🥙
-                            </button>
-
-                            <button
-                                type="button"
-                                class="basket-p-pizza"
-                                onclick="closeBasket(); scrollToCategory(3)"
-                                aria-label="Getränke">
-                                🥤
-                            </button>
-
+                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(0)" aria-label="Burger">🍔</button>
+                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(1)" aria-label="Pizza">🍕</button>
+                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(2)" aria-label="Kebab">🥙</button>
+                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(3)" aria-label="Getränke">🥤</button>
                         </div>
-
                     </div>
-
                 </aside>
-
             </div>
-
         </section>
-
     </main>
+
+    <div class="basket-backdrop" id="basketBackdrop" onclick="closeBasket()"></div>
+
+    <nav class="basket-bar" id="basketBar">
+        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(0)" aria-label="Burger">🍔</button>
+        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(1)" aria-label="Pizza">🍕</button>
+        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(2)" aria-label="Kebab">🥙</button>
+        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(3)" aria-label="Getränke">🥤</button>
+
+        <button class="basket-icon" id="basketToggle" onclick="toggleBasket()" aria-label="Warenkorb" aria-expanded="false">
+            🛒 <span id="basketBarCount">0</span>
+        </button>
+    </nav>
 
     <footer class="footer">
         <p>© 2026 Burger House</p>
     </footer>
 
+    <template id="categoryTemplate">
+        <section class="food-category">
+            <div class="category-banner">
+                <img alt="">
+                <h2></h2>
+            </div>
+            <div class="category-dishes"></div>
+        </section>
+    </template>
+
+    <template id="itemTemplate">
+        <article class="menu-item">
+            <div class="menu-info">
+                <h3></h3>
+                <p class="description"></p>
+                <p class="price"></p>
+                <div class="quantity-buttons">
+                    <button type="button" aria-label="Entfernen">−</button>
+                    <button type="button" aria-label="Hinzufügen">+</button>
+                </div>
+            </div>
+            <img alt="" loading="lazy">
+        </article>
+    </template>
+
+    <template id="sliderTemplate">
+        <button type="button"></button>
+    </template>
+
+    <template id="basketItemTemplate">
+        <div class="basket-item">
+            <div class="basket-product-info">
+                <div class="basket-name"></div>
+                <strong class="basket-line-price"></strong>
+                <div class="basket-controls">
+                    <button type="button" aria-label="Eins weniger">−</button>
+                    <span></span>
+                    <button type="button" aria-label="Eins mehr">+</button>
+                </div>
+            </div>
+            <img class="basket-product-image" alt="">
+        </div>
+    </template>
+
+    <template id="checkoutTemplate">
+        <div class="checkout-overlay" id="checkoutOverlay" onclick="if (event.target === this) closeCheckout()">
+            <div class="checkout-box">
+                <button class="close-button" onclick="closeCheckout()">×</button>
+                <h2>Deine Bestellung</h2>
+
+                <p class="checkout-total">
+                    Gesamtbetrag: <span id="checkoutTotal"></span> €
+                </p>
+
+                <form id="checkoutForm" onsubmit="submitOrder(event)">
+                    <label>Vor- und Nachname<input required></label>
+                    <label>Strasse und Hausnummer<input required></label>
+                    <label>Postleitzahl<input required></label>
+                    <label>Ort<input required></label>
+                    <label>Telefonnummer<input type="tel" required></label>
+                    <label>E-Mail (optional)<input type="email"></label>
+
+                    <button class="order-button" type="submit">Bestellung abschicken</button>
+                    <p id="orderMessage"></p>
+                </form>
+            </div>
+        </div>
+    </template>
 </body>
 
 </html>
