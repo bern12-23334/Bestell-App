@@ -1476,3 +1476,51 @@ body.basket-open {
 .basket-bar #basketToggle {
     display: flex;
 }
+
+
+.basket-item {
+    position: relative;
+}
+
+.basket-item.has-trash-all {
+    padding-top: 44px;
+}
+
+.basket-item > .trash-all-button {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #b6b634;
+    border-radius: 50%;
+    background: #111;
+    color: #ff5555;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.basket-item > .trash-all-button:hover {
+    background: #333;
+}
+
+.basket-controls {
+    max-width: 100%;
+    gap: 3px;
+}
+
+.basket-controls button svg,
+.quantity-buttons button svg {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.quantity-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
