@@ -280,6 +280,7 @@ header {
 
 .menu-item {
     display: flex;
+    flex-direction: row-reverse;
     justify-content: space-between;
     align-items: center;
     gap: clamp(10px, 1.5vw, 20px);
@@ -331,6 +332,7 @@ header {
 
 .quantity-buttons {
     display: flex;
+    justify-content: flex-end;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
@@ -358,6 +360,13 @@ header {
 
 .quantity-buttons button:active {
     transform: scale(0.92);
+}
+
+.quantity-buttons button svg,
+.basket-controls button svg {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
 }
 
 .basket {
@@ -389,6 +398,7 @@ header {
     transform: translateX(0);
     visibility: visible;
     pointer-events: auto;
+    overscroll-behavior: contain;
 }
 
 body.basket-open {
@@ -398,7 +408,7 @@ body.basket-open {
 .basket h2 {
     flex: 0 0 auto;
     margin: 0;
-    padding: 24px 60px 12px 24px;
+    padding: 20px 60px 10px 24px;
     background: #b6b634;
     color: white;
     font-size: 25px;
@@ -412,7 +422,7 @@ body.basket-open {
     flex-direction: column;
     flex: 0 0 auto;
     gap: 6px;
-    padding: 0 24px 22px;
+    padding: 0 24px 16px;
     background: #b6b634;
     color: white;
 }
@@ -477,6 +487,7 @@ body.basket-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    touch-action: none;
 }
 
 .basket-items {
@@ -488,6 +499,7 @@ body.basket-open {
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
+    touch-action: pan-y;
 }
 
 .basket-items::-webkit-scrollbar {
@@ -506,7 +518,7 @@ body.basket-open {
 .basket-items:empty {
     justify-content: center;
     align-items: center;
-    min-height: 140px;
+    min-height: 0;
 }
 
 .basket-items:empty::before {
@@ -527,7 +539,9 @@ body.basket-open {
 }
 
 .basket-item {
+    position: relative;
     display: flex;
+    flex-direction: row-reverse;
     align-items: center;
     justify-content: space-between;
     flex: 0 0 auto;
@@ -593,10 +607,12 @@ body.basket-open {
 
 .basket-controls {
     display: inline-flex;
+    align-self: flex-end;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    gap: 3px;
     width: fit-content;
+    max-width: 100%;
     padding: 3px;
     background: #b6b634;
     color: #111;
@@ -642,12 +658,36 @@ body.basket-open {
     font-size: 13px;
 }
 
+.basket-item.has-trash-all {
+    padding-top: 44px;
+}
+
+.basket-item > .trash-all-button {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #b6b634;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+}
+
+.basket-item > .trash-all-button:hover {
+    background: #333;
+}
+
 .basket-footer {
     display: flex;
     flex-direction: column;
     flex: 0 0 auto;
-    gap: 12px;
-    padding: 16px 24px 20px;
+    gap: 8px;
+    padding: 12px 20px;
     background: #111;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.12);
@@ -657,7 +697,7 @@ body.basket-open {
     display: block;
     width: 100%;
     margin: 0;
-    padding: 8px 0;
+    padding: 6px 0;
     background: transparent;
     color: #b6b634;
     border: none;
@@ -698,7 +738,7 @@ body.basket-open {
     justify-content: space-between;
     align-items: center;
     margin: 0;
-    padding: 15px 0 5px;
+    padding: 10px 0 5px;
     background: transparent;
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -766,7 +806,7 @@ body.basket-open {
     gap: 7px;
     width: 100%;
     margin: 0;
-    padding: 10px;
+    padding: 8px;
     background: transparent;
     color: #e53935;
     border: none;
@@ -786,7 +826,7 @@ body.basket-open {
     align-items: center;
     order: 3;
     gap: 8px;
-    padding-top: 10px;
+    padding-top: 6px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -1032,12 +1072,8 @@ body.basket-open {
     overscroll-behavior: none;
 }
 
-.basket.open {
-    overscroll-behavior: contain;
-}
-
-.basket-backdrop.show {
-    touch-action: none;
+.basket-bar #basketToggle {
+    display: flex;
 }
 
 @media screen and (max-width: 1100px) {
@@ -1051,6 +1087,137 @@ body.basket-open {
         flex-basis: 160px;
         width: 160px;
         height: 135px;
+    }
+}
+
+@media screen and (max-height: 700px) {
+    .basket h2 {
+        padding-top: 12px;
+        padding-bottom: 6px;
+    }
+
+    .basket-restaurant {
+        padding-bottom: 10px;
+    }
+
+    .basket-footer {
+        gap: 6px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .basket-category-links {
+        padding-top: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .basket,
+    .basket-backdrop,
+    .basket-close,
+    .basket-bar button,
+    .basket-controls button,
+    .basket-category-links button,
+    .checkout-button,
+    .clear-button,
+    .quantity-buttons button {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media screen and (min-width: 769px) {
+    .container {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+    }
+
+    .menu {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    .basket,
+    .basket.open {
+        position: sticky;
+        top: 10px;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        align-self: flex-start;
+        flex: 0 0 360px;
+        width: 360px;
+        height: calc(100dvh - var(--bar-h) - 15px);
+        max-height: calc(100dvh - var(--bar-h) - 15px);
+        margin: 25px 0 0;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .basket h2 {
+        padding: 20px 24px 10px;
+    }
+
+    .basket-restaurant {
+        padding-bottom: 12px;
+    }
+
+    .basket-items {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .basket-items:empty {
+        min-height: 0;
+    }
+
+    .basket-footer {
+        flex: 0 0 auto;
+    }
+
+    .basket-close,
+    .basket-backdrop,
+    .basket-backdrop.show {
+        display: none;
+    }
+
+    html:has(body.basket-open),
+    body.basket-open {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+        overscroll-behavior: auto;
+    }
+
+    html:has(.checkout-overlay[style*="flex"]),
+    body:has(.checkout-overlay[style*="flex"]),
+    html:has(.checkout-overlay.show),
+    html:has(.checkout-overlay.open),
+    body:has(.checkout-overlay.show),
+    body:has(.checkout-overlay.open) {
+        overflow: hidden !important;
+    }
+
+    #basketToggle {
+        display: none;
+    }
+
+    .basket-bar {
+        left: 0;
+        right: 0;
+        width: 100%;
     }
 }
 
@@ -1113,9 +1280,11 @@ body.basket-open {
         right: 0;
         bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
         width: 100%;
-        max-height: calc(100dvh - var(--bar-h) - 20px - env(safe-area-inset-bottom, 0px));
+        height: calc(100dvh - var(--bar-h) - 5px - env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - var(--bar-h) - 5px - env(safe-area-inset-bottom, 0px));
         border-radius: 24px 24px 0 0;
         transform: translateY(calc(100% + var(--bar-h)));
+        overflow: hidden;
     }
 
     .basket.open {
@@ -1123,21 +1292,29 @@ body.basket-open {
     }
 
     .basket h2 {
-        padding: 20px 55px 10px 20px;
+        padding: 16px 55px 8px 20px;
         font-size: 23px;
     }
 
     .basket-restaurant {
-        padding: 0 20px 18px;
+        padding: 0 20px 12px;
     }
 
     .basket-items {
+        flex: 1 1 auto;
+        min-height: 0;
         padding-left: 20px;
         padding-right: 20px;
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
     .basket-item {
         padding: 16px 0;
+    }
+
+    .basket-item.has-trash-all {
+        padding-top: 44px;
     }
 
     .basket-product-image {
@@ -1147,8 +1324,9 @@ body.basket-open {
     }
 
     .basket-footer {
-        gap: 10px;
-        padding: 12px 20px 15px;
+        flex: 0 0 auto;
+        gap: 8px;
+        padding: 10px 20px 12px;
     }
 
     .basket .total {
@@ -1306,7 +1484,7 @@ body.basket-open {
     }
 
     .basket-controls {
-        gap: 4px;
+        gap: 3px;
     }
 
     .basket-controls button {
@@ -1335,192 +1513,5 @@ body.basket-open {
         height: 35px;
     }
 }
+    
 
-@media screen and (max-height: 700px) {
-    .basket {
-        overflow-y: auto;
-    }
-
-    .basket-items {
-        flex: 1 0 auto;
-        overflow: visible;
-    }
-
-    .basket h2 {
-        padding-top: 15px;
-        padding-bottom: 8px;
-    }
-
-    .basket-restaurant {
-        padding-bottom: 12px;
-    }
-
-    .basket-footer {
-        gap: 8px;
-    }
-
-    .basket-category-links {
-        padding-top: 5px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .basket,
-    .basket-backdrop,
-    .basket-close,
-    .basket-bar button,
-    .basket-controls button,
-    .basket-category-links button,
-    .checkout-button,
-    .clear-button,
-    .quantity-buttons button {
-        animation: none;
-        transition: none;
-    }
-}
-
-@media screen and (min-width: 769px) {
-    .container {
-        display: flex;
-        align-items: flex-start;
-        gap: 24px;
-    }
-
-    .menu {
-        flex: 1 1 0;
-        width: auto;
-        min-width: 0;
-    }
-
-    .basket,
-    .basket.open {
-        position: sticky;
-        top: 20px;
-        right: auto;
-        left: auto;
-        bottom: auto;
-        align-self: flex-start;
-        flex: 0 0 360px;
-        width: 360px;
-        height: auto;
-        max-height: calc(100dvh - var(--bar-h) - 40px);
-        margin: 25px 0 0;
-        transform: none;
-        visibility: visible;
-        pointer-events: auto;
-        border-radius: 14px;
-        overflow-x: hidden;
-        overflow-y: auto;
-        transition: none;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .basket h2 {
-        padding: 20px 24px 12px;
-    }
-
-    .basket-restaurant {
-        padding-bottom: 16px;
-    }
-
-    .basket-items {
-        flex: 1 0 auto;
-        min-height: 0;
-        overflow: visible;
-    }
-
-    .basket-items:empty {
-        min-height: 120px;
-    }
-
-    .basket-footer {
-        flex-shrink: 0;
-    }
-
-    .basket-close,
-    .basket-backdrop,
-    .basket-backdrop.show {
-        display: none;
-    }
-
-    html:has(body.basket-open),
-    body.basket-open {
-        overflow-x: clip !important;
-        overflow-y: visible !important;
-        overscroll-behavior: auto;
-    }
-
-    html:has(.checkout-overlay[style*="flex"]),
-    body:has(.checkout-overlay[style*="flex"]),
-    html:has(.checkout-overlay.show),
-    html:has(.checkout-overlay.open),
-    body:has(.checkout-overlay.show),
-    body:has(.checkout-overlay.open) {
-        overflow: hidden !important;
-    }
-
-    #basketToggle {
-        display: none;
-    }
-
-    .basket-bar {
-        left: 0;
-        right: 0;
-        width: 100%;
-    }
-}
-.basket-bar #basketToggle {
-    display: flex;
-}
-
-
-.basket-item {
-    position: relative;
-}
-
-.basket-item.has-trash-all {
-    padding-top: 44px;
-}
-
-.basket-item > .trash-all-button {
-    position: absolute;
-    top: 8px;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: 1px solid #b6b634;
-    border-radius: 50%;
-    background: #111;
-    color: #ff5555;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.basket-item > .trash-all-button:hover {
-    background: #333;
-}
-
-.basket-controls {
-    max-width: 100%;
-    gap: 3px;
-}
-
-.basket-controls button svg,
-.quantity-buttons button svg {
-    width: 18px;
-    height: 18px;
-    pointer-events: none;
-}
-
-.quantity-buttons button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
