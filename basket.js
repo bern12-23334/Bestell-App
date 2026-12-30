@@ -1,57 +1,44 @@
 let basket = [];
 
-function add(name, price) {
-    for (let item of basket) {
-        if (item.name === name) {
-            item.qty++;
-            showBasket();
-            return;
+function findBasketItem(name) {
+    for (let i = 0; i < basket.length; i++) {
+        if (basket[i].name === name) {
+            return basket[i];
         }
     }
+    return null;
+}
 
-    basket.push({
-        name: name,
-        price: Number(price),
-        qty: 1
-    });
-
+function add(name, price) {
+    let item = findBasketItem(name);
+    if (item) {
+        item.qty++;
+    } else {
+        basket.push({ name: name, price: price, qty: 1 });
+    }
     showBasket();
 }
 
 function remove(name) {
-    for (let i = 0; i < basket.length; i++) {
-        if (basket[i].name === name) {
-            basket[i].qty--;
-
-            if (basket[i].qty === 0) {
-                basket.splice(i, 1);
-            }
-
-            break;
+    let item = findBasketItem(name);
+    if (item) {
+        item.qty--;
+        if (item.qty === 0) {
+            removeAll(name);
+        } else {
+            showBasket();
         }
     }
-
-    showBasket();
 }
 
 function removeAll(name) {
-    basket = basket.filter(item => item.name !== name);
+    for (let i = 0; i < basket.length; i++) {
+        if (basket[i].name === name) {
+            basket.splice(i, 1);
+            break;
+        }
+    }
     showBasket();
-}
-
-function setTrashIcon(button) {
-    button.innerHTML = `
-        <svg width="18" height="18"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
-            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
-        </svg>
-    `;
 }
 
 function clearBasket() {
@@ -62,169 +49,177 @@ function clearBasket() {
 function findProduct(name) {
     for (let category of categories) {
         for (let item of category.items) {
-            if (item.name === name) return item;
+            if (item.name === name) {
+                return item;
+            }
         }
     }
-
     return null;
 }
 
-function setText(id, value) {
-    let element = document.getElementById(id);
+function setText(id, text) {
+    document.getElementById(id).textContent = text;
+}
 
-    if (element) {
-        element.textContent = value;
-    }
+function setTrashIcon(button) {
+    button.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+        </svg>
+    `;
 }
 
 function renderItemImage(row, item) {
     let product = findProduct(item.name);
-    let img = row.querySelector("img");
-
+    let image = row.querySelector("img");
     if (product && product.image) {
-        img.onerror = function() {
-            img.remove();
+        image.src = product.image.trim();
+        image.alt = item.name;
+        image.onerror = function () {
+            image.remove();
         };
-
-        img.src = product.image.trim();
     } else {
-        img.remove();
+        image.remove();
+    }
+}
+
+function setBasketItemText(row, item) {
+    let price = item.price * item.qty;
+    row.querySelector(".basket-name").textContent = item.name;
+    row.querySelector(".basket-line-price").textContent =
+        price.toFixed(2) + " €";
+    row.querySelector(".basket-controls span").textContent = item.qty;
+}
+
+function createTrashButton(item) {
+    let button = document.createElement("button");
+    button.className = "trash-all-button";
+    button.type = "button";
+    button.setAttribute("aria-label", "Alle Exemplare löschen");
+    setTrashIcon(button);
+    button.onclick = function () {
+        removeAll(item.name);
+    };
+    return button;
+}
+
+function setupBasketButtons(row, item) {
+    let buttons = row.querySelectorAll(".basket-controls button");
+    buttons[0].onclick = function () {
+        remove(item.name);
+    };
+    buttons[1].onclick = function () {
+        add(item.name, item.price);
+    };
+    setupTrashButton(row, item, buttons[0]);
+}
+
+function setupTrashButton(row, item, button) {
+    if (item.qty === 1) {
+        setTrashIcon(button);
+        button.setAttribute("aria-label", "Artikel löschen");
+    } else {
+        button.textContent = "−";
+        button.setAttribute("aria-label", "Menge reduzieren");
+        row.classList.add("has-trash-all");
+        row.appendChild(createTrashButton(item));
     }
 }
 
 function renderBasketItem(item) {
     let row = getTemplate("basketItemTemplate");
-
-    row.querySelector(".basket-name").textContent =
-        item.name;
-
-    row.querySelector(".basket-line-price").textContent =
-        (item.price * item.qty).toFixed(2) + " €";
-
-    row.querySelector(".basket-controls span").textContent =
-        item.qty;
-
-    let buttons = row.querySelectorAll("button");
-
-    buttons[0].onclick = function() {
-        remove(item.name);
-    };
-
-    buttons[1].onclick = function() {
-        add(item.name, item.price);
-    };
-
-    if (item.qty === 1) {
-        setTrashIcon(buttons[0]);
-
-        buttons[0].setAttribute(
-            "aria-label",
-            "Artikel löschen"
-        );
-    } else {
-        buttons[0].textContent = "−";
-
-        let trash = document.createElement("button");
-
-        trash.type = "button";
-        trash.className = "trash-all-button";
-        trash.title = "Alle Exemplare löschen";
-
-        trash.setAttribute(
-            "aria-label",
-            "Alle Exemplare löschen"
-        );
-
-        setTrashIcon(trash);
-
-        trash.onclick = function() {
-            removeAll(item.name);
-        };
-
-        row.classList.add("has-trash-all");
-        row.appendChild(trash);
-    }
-
+    setBasketItemText(row, item);
     renderItemImage(row, item);
-
+    setupBasketButtons(row, item);
     return row;
 }
 
-function showBasket() {
-    let list = document.getElementById("basketItems");
+function calculateSubtotal() {
     let subtotal = 0;
-    let count = 0;
-
-    list.innerHTML = "";
-
     for (let item of basket) {
         subtotal += item.price * item.qty;
-        count += item.qty;
-
-        list.appendChild(renderBasketItem(item));
     }
-
-    updatePrices(subtotal, count);
-    updateMenuTrashButtons();
+    return subtotal;
 }
 
-function updatePrices(subtotal, count) {
-    let delivery = 0;
-
-    if (count > 0) {
-        delivery = 4.99;
+function calculateCount() {
+    let count = 0;
+    for (let item of basket) {
+        count += item.qty;
     }
+    return count;
+}
 
+function calculateDelivery() {
+    if (basket.length > 0) {
+        return 4.99;
+    }
+    return 0;
+}
+
+function renderBasketItems() {
+    let container = document.getElementById("basketItems");
+    container.innerHTML = "";
+    for (let item of basket) {
+        container.appendChild(renderBasketItem(item));
+    }
+}
+
+function updatePrices() {
+    let subtotal = calculateSubtotal();
+    let delivery = calculateDelivery();
     let total = subtotal + delivery;
-
     setText("subtotal", subtotal.toFixed(2));
     setText("delivery", delivery.toFixed(2));
     setText("total", total.toFixed(2));
-
-    setText(
-        "basketCheckoutTotal",
-        total.toFixed(2) + " €"
-    );
-
-    updateCount(count);
+    setText("basketCheckoutTotal", total.toFixed(2) + " €");
 }
 
-function updateCount(count) {
+function updateCount() {
+    let count = calculateCount();
     setText("basketCountLabel", count + " Artikel");
     setText("basketCheckoutCount", count);
     setText("basketBarCount", count);
-
-    document.querySelector(".checkout-button").disabled =
-        count === 0;
-
-    document.querySelector(".clear-button").disabled =
-        count === 0;
+    updateBasketButtonState(count);
 }
 
-function setBasket(open) {
-    document.querySelector(".basket")
-        .classList.toggle("open", open);
+function updateBasketButtonState(count) {
+    let checkoutButton = document.querySelector(".basket .checkout-button");
+    let clearButton = document.querySelector(".basket .clear-button");
+    checkoutButton.disabled = count === 0;
+    clearButton.disabled = count === 0;
+}
 
-    document.getElementById("basketBackdrop")
-        .classList.toggle("show", open);
-
-    document.body.classList.toggle("basket-open", open);
-
-    document.getElementById("basketToggle")
-        .setAttribute("aria-expanded", open);
+function showBasket() {
+    renderBasketItems();
+    updatePrices();
+    updateCount();
+    updateMenuTrashButtons();
 }
 
 function openBasket() {
-    setBasket(true);
+    document.querySelector(".basket").classList.add("open");
+    document.getElementById("basketBackdrop").classList.add("show");
+    document.body.classList.add("basket-open");
+    document.getElementById("basketToggle").setAttribute("aria-expanded", "true");
 }
 
 function closeBasket() {
-    setBasket(false);
+    document.querySelector(".basket").classList.remove("open");
+    document.getElementById("basketBackdrop").classList.remove("show");
+    document.body.classList.remove("basket-open");
+    document.getElementById("basketToggle").setAttribute("aria-expanded", "false");
+}
+
+function isBasketOpen() {
+    let basketElement = document.querySelector(".basket");
+    return basketElement.classList.contains("open");
 }
 
 function toggleBasket() {
-    if (document.querySelector(".basket")
-        .classList.contains("open")) {
+    if (isBasketOpen()) {
         closeBasket();
     } else {
         openBasket();
@@ -232,25 +227,10 @@ function toggleBasket() {
 }
 
 function updateMenuTrashButtons() {
-    document.querySelectorAll(".menu-item").forEach(row => {
-        let button = row.querySelector(
-            ".quantity-buttons button"
-        );
-
+    let rows = document.querySelectorAll(".menu-item");
+    for (let row of rows) {
         let name = row.querySelector("h3").textContent;
-
-        if (button) {
-            button.disabled = !basket.some(
-                item => item.name === name
-            );
-        }
-    });
-}
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeBasket();
+        let button = row.querySelector(".quantity-buttons button");
+        button.disabled = !findBasketItem(name);
     }
-});
-
-document.addEventListener("DOMContentLoaded", showBasket);
+}

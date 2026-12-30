@@ -11,6 +11,7 @@
     <script src="basket.js" defer></script>
     <script src="menu.js" defer></script>
     <script src="checkout.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -28,11 +29,13 @@
                         <span class="burger">Burger</span>
                         <span class="house">House</span>
                     </h1>
+
                     <div class="rating">
                         <span class="star">★</span>
                         <span>4.8 (120)</span>
                     </div>
                 </div>
+
                 <p>Entdecke unsere Burger, Beilagen und Getränke.</p>
             </div>
         </section>
@@ -41,13 +44,17 @@
             <div class="List">
                 <h2>Unsere Speisekarte</h2>
             </div>
+
             <nav class="category-slider" id="categorySlider"></nav>
 
             <div class="container">
                 <div class="menu" id="menu"></div>
 
                 <aside class="basket">
-                    <button class="basket-close" onclick="closeBasket()">×</button>
+                    <button class="basket-close" onclick="closeBasket()" aria-label="Warenkorb schliessen">
+                        ×
+                    </button>
+
                     <h2>Dein Warenkorb</h2>
 
                     <div class="basket-restaurant">
@@ -61,22 +68,33 @@
                         <button class="basket-more" onclick="closeBasket()">
                             ＋ Weitere Artikel hinzufügen
                         </button>
+
                         <hr>
 
                         <p>
                             <span>Zwischensumme:</span>
-                            <span><span id="subtotal">0.00</span> €</span>
-                        </p>
-                        <p>
-                            <span>Lieferkosten:</span>
-                            <span><span id="delivery">0.00</span> €</span>
-                        </p>
-                        <p class="total">
-                            <span>Gesamt:</span>
-                            <span><span id="total">0.00</span> €</span>
+                            <span>
+                                <span id="subtotal">0.00</span> €
+                            </span>
                         </p>
 
-                        <button class="clear-button" onclick="clearBasket()">Warenkorb leeren</button>
+                        <p>
+                            <span>Lieferkosten:</span>
+                            <span>
+                                <span id="delivery">0.00</span> €
+                            </span>
+                        </p>
+
+                        <p class="total">
+                            <span>Gesamt:</span>
+                            <span>
+                                <span id="total">0.00</span> €
+                            </span>
+                        </p>
+
+                        <button class="clear-button" onclick="clearBasket()">
+                            Warenkorb leeren
+                        </button>
 
                         <button class="checkout-button" onclick="checkout()">
                             <span id="basketCheckoutCount">0</span>
@@ -85,10 +103,21 @@
                         </button>
 
                         <div class="basket-category-links">
-                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(0)" aria-label="Burger">🍔</button>
-                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(1)" aria-label="Pizza">🍕</button>
-                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(2)" aria-label="Kebab">🥙</button>
-                            <button class="basket-p-pizza" onclick="closeBasket(); scrollToCategory(3)" aria-label="Getränke">🥤</button>
+                            <button class="basket-p-pizza" onclick="navigateCategory(0)" aria-label="Burger">
+                                🍔
+                            </button>
+
+                            <button class="basket-p-pizza" onclick="navigateCategory(1)" aria-label="Pizza">
+                                🍕
+                            </button>
+
+                            <button class="basket-p-pizza" onclick="navigateCategory(2)" aria-label="Kebab">
+                                🥙
+                            </button>
+
+                            <button class="basket-p-pizza" onclick="navigateCategory(3)" aria-label="Getränke">
+                                🥤
+                            </button>
                         </div>
                     </div>
                 </aside>
@@ -99,13 +128,25 @@
     <div class="basket-backdrop" id="basketBackdrop" onclick="closeBasket()"></div>
 
     <nav class="basket-bar" id="basketBar">
-        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(0)" aria-label="Burger">🍔</button>
-        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(1)" aria-label="Pizza">🍕</button>
-        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(2)" aria-label="Kebab">🥙</button>
-        <button class="basket-icon" onclick="closeBasket(); scrollToCategory(3)" aria-label="Getränke">🥤</button>
+        <button class="basket-icon" onclick="navigateCategory(0)" aria-label="Burger">
+            🍔
+        </button>
+
+        <button class="basket-icon" onclick="navigateCategory(1)" aria-label="Pizza">
+            🍕
+        </button>
+
+        <button class="basket-icon" onclick="navigateCategory(2)" aria-label="Kebab">
+            🥙
+        </button>
+
+        <button class="basket-icon" onclick="navigateCategory(3)" aria-label="Getränke">
+            🥤
+        </button>
 
         <button class="basket-icon" id="basketToggle" onclick="toggleBasket()" aria-label="Warenkorb" aria-expanded="false">
-            🛒 <span id="basketBarCount">0</span>
+            🛒
+            <span id="basketBarCount">0</span>
         </button>
     </nav>
 
@@ -119,6 +160,7 @@
                 <img alt="">
                 <h2></h2>
             </div>
+
             <div class="category-dishes"></div>
         </section>
     </template>
@@ -129,11 +171,18 @@
                 <h3></h3>
                 <p class="description"></p>
                 <p class="price"></p>
+
                 <div class="quantity-buttons">
-                    <button type="button" aria-label="Entfernen">−</button>
-                    <button type="button" aria-label="Hinzufügen">+</button>
+                    <button type="button" aria-label="Entfernen">
+                        −
+                    </button>
+
+                    <button type="button" aria-label="Hinzufügen">
+                        +
+                    </button>
                 </div>
             </div>
+
             <img alt="" loading="lazy">
         </article>
     </template>
@@ -147,20 +196,31 @@
             <div class="basket-product-info">
                 <div class="basket-name"></div>
                 <strong class="basket-line-price"></strong>
+
                 <div class="basket-controls">
-                    <button type="button" aria-label="Eins weniger">−</button>
+                    <button type="button" aria-label="Eins weniger">
+                        −
+                    </button>
+
                     <span></span>
-                    <button type="button" aria-label="Eins mehr">+</button>
+
+                    <button type="button" aria-label="Eins mehr">
+                        +
+                    </button>
                 </div>
             </div>
+
             <img class="basket-product-image" alt="">
         </div>
     </template>
 
     <template id="checkoutTemplate">
-        <div class="checkout-overlay" id="checkoutOverlay" onclick="if (event.target === this) closeCheckout()">
+        <div class="checkout-overlay" id="checkoutOverlay" onclick="handleCheckoutClick(event, this)">
             <div class="checkout-box">
-                <button class="close-button" onclick="closeCheckout()">×</button>
+                <button class="close-button" onclick="closeCheckout()" aria-label="Bestellung schliessen">
+                    ×
+                </button>
+
                 <h2>Deine Bestellung</h2>
 
                 <p class="checkout-total">
@@ -168,14 +228,40 @@
                 </p>
 
                 <form id="checkoutForm" onsubmit="submitOrder(event)">
-                    <label>Vor- und Nachname<input required></label>
-                    <label>Strasse und Hausnummer<input required></label>
-                    <label>Postleitzahl<input required></label>
-                    <label>Ort<input required></label>
-                    <label>Telefonnummer<input type="tel" required></label>
-                    <label>E-Mail (optional)<input type="email"></label>
+                    <label>
+                        Vor- und Nachname
+                        <input type="text" required>
+                    </label>
 
-                    <button class="order-button" type="submit">Bestellung abschicken</button>
+                    <label>
+                        Strasse und Hausnummer
+                        <input type="text" required>
+                    </label>
+
+                    <label>
+                        Postleitzahl
+                        <input type="text" required>
+                    </label>
+
+                    <label>
+                        Ort
+                        <input type="text" required>
+                    </label>
+
+                    <label>
+                        Telefonnummer
+                        <input type="tel" required>
+                    </label>
+
+                    <label>
+                        E-Mail (optional)
+                        <input type="email">
+                    </label>
+
+                    <button class="order-button" type="submit">
+                        Bestellung abschicken
+                    </button>
+
                     <p id="orderMessage"></p>
                 </form>
             </div>
@@ -184,4 +270,3 @@
 </body>
 
 </html>
-

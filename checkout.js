@@ -1,14 +1,55 @@
+function isCheckoutOpen() {
+    let overlay = document.getElementById("checkoutOverlay");
+    return overlay !== null;
+}
+
 function checkout() {
-    if (basket.length === 0) return alert("Dein Warenkorb ist leer.");
-    if (document.getElementById("checkoutOverlay")) return;
+    if (basket.length === 0) {
+        alert("Dein Warenkorb ist leer.");
+        return;
+    }
+    if (!isCheckoutOpen()) {
+        openCheckout();
+    }
+}
+
+function openCheckout() {
     let overlay = getTemplate("checkoutTemplate");
     document.body.appendChild(overlay);
-    setText("checkoutTotal", document.getElementById("total").textContent);
+    updateCheckoutTotal();
     overlay.style.display = "flex";
     document.body.style.overflow = "hidden";
     overlay.querySelector("input").focus();
 }
-function submitOrder(event) {
-    event.preventDefault(); event.target.querySelector(".order-button").remove(); clearBasket(); setText("orderMessage", "Vielen Dank für Ihre Bestellung!");
+
+function updateCheckoutTotal() {
+    let total = calculateSubtotal() + calculateDelivery();
+    setText("checkoutTotal", total.toFixed(2));
 }
-function closeCheckout() { document.getElementById("checkoutOverlay")?.remove(); document.body.style.overflow = ""; }
+
+function submitOrder(event) {
+    event.preventDefault();
+    let form = event.target;
+    let button = form.querySelector(".order-button");
+    button.remove();
+    clearBasket();
+    showOrderMessage();
+}
+
+function showOrderMessage() {
+    setText("orderMessage", "Vielen Dank für Ihre Bestellung!");
+}
+
+function closeCheckout() {
+    let overlay = document.getElementById("checkoutOverlay");
+    if (overlay) {
+        overlay.remove();
+    }
+    document.body.style.overflow = "";
+}
+
+function handleCheckoutClick(event, overlay) {
+    if (event.target === overlay) {
+        closeCheckout();
+    }
+}

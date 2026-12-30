@@ -33,7 +33,10 @@ img {
     height: auto;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
     font: inherit;
 }
 
@@ -80,11 +83,7 @@ header {
     height: clamp(240px, 30vw, 420px);
     padding: 30px;
     margin-bottom: 165px;
-    background-image: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.75),
-        rgba(0, 0, 0, 0.05)
-    ), url("hero (5).png");
+    background-image: url("./fotos/hero%20(5).png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -166,7 +165,9 @@ header {
     line-height: 1.5;
 }
 
-.all, .content, .menu-section {
+.all,
+.content,
+.menu-section {
     width: 100%;
     max-width: 1440px;
     min-width: 0;
@@ -729,7 +730,9 @@ body.basket-open {
     line-height: 1.5;
 }
 
-#subtotal, #delivery, #total {
+#subtotal,
+#delivery,
+#total {
     font-variant-numeric: tabular-nums;
 }
 
@@ -1280,15 +1283,28 @@ body.basket-open {
         right: 0;
         bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
         width: 100%;
-        height: calc(100dvh - var(--bar-h) - 5px - env(safe-area-inset-bottom, 0px));
-        max-height: calc(100dvh - var(--bar-h) - 5px - env(safe-area-inset-bottom, 0px));
+        height: calc(80dvh - var(--bar-h) - env(safe-area-inset-bottom, 0px));
+        max-height: calc(80dvh - var(--bar-h) - env(safe-area-inset-bottom, 0px));
         border-radius: 24px 24px 0 0;
         transform: translateY(calc(100% + var(--bar-h)));
         overflow: hidden;
+        box-shadow: none;
     }
 
     .basket.open {
         transform: translateY(0);
+    }
+
+    .basket-backdrop {
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .basket-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
 
     .basket h2 {
@@ -1329,6 +1345,10 @@ body.basket-open {
         padding: 10px 20px 12px;
     }
 
+    .basket .basket-category-links {
+        display: none;
+    }
+
     .basket .total {
         font-size: 19px;
     }
@@ -1339,8 +1359,13 @@ body.basket-open {
     }
 
     .basket-bar {
+        display: flex;
         padding-left: 8px;
         padding-right: 8px;
+    }
+
+    .basket-bar #basketToggle {
+        display: flex;
     }
 
     .basket-bar .basket-icon {
@@ -1513,5 +1538,4 @@ body.basket-open {
         height: 35px;
     }
 }
-    
 

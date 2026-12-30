@@ -5,7 +5,7 @@ function navigateCategory(index) {
 
 function handleKeydown(event) {
     if (event.key === "Escape") {
-        if (document.getElementById("checkoutOverlay")) {
+        if (isCheckoutOpen()) {
             closeCheckout();
         } else {
             closeBasket();
@@ -13,15 +13,21 @@ function handleKeydown(event) {
     }
 }
 
+function setupEvents() {
+    document.addEventListener("keydown", handleKeydown);
+    let screen = window.matchMedia("(max-width: 768px)");
+    screen.addEventListener("change", closeBasket);
+}
+
 function init() {
     renderMenu();
     showBasket();
-
-    document.addEventListener("keydown", handleKeydown);
-
-    window.matchMedia("(max-width: 768px)")
-        .addEventListener("change", closeBasket);
+    setupEvents();
 }
 
-document.addEventListener("DOMContentLoaded", init);
+function startApp() {
+    document.addEventListener("DOMContentLoaded", init);
+}
+
+startApp();
 
